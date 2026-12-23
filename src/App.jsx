@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { compareProfiles } from './utils/biometricEngine';
 import { BASELINE, SCENARIOS } from './data/scenarios';
+import Metrics from './components/Metrics';
 
 export default function App() {
   const [selected,setSelected]=useState('similar');
@@ -13,6 +14,7 @@ export default function App() {
     <select id="scenario" className="input-field" value={selected} onChange={e=>{setSelected(e.target.value);setResult(null);}}>
       {SCENARIOS.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}
     </select>
+    <div className="glass-panel mt-5 p-4"><Metrics baseline={BASELINE} profile={scenario.profile} deviations={result?.deviations}/></div>
     <button className="btn-primary mt-4" onClick={()=>setResult(compareProfiles(BASELINE,scenario.profile))}>Compare simulated profiles</button>
     {result&&<p className="mt-4">Illustrative score: {result.score}</p>}
   </main>
