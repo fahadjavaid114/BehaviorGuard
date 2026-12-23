@@ -32,7 +32,7 @@ npm run lint
 npm run build
 ```
 
-Tests cover scoring bounds, zero values, invalid inputs, fixture coverage and source checks for disallowed collection and storage. The build writes to the ignored `dist/` directory.
+Tests cover scoring bounds, threshold rounding, zero values, invalid inputs, fixture coverage, source checks for disallowed collection and storage, and server-rendering the actual React entry. The interactive browser flow has not been manually tested. The build writes to the ignored `dist/` directory.
 
 ## Stack
 

@@ -18,3 +18,9 @@ test('reject missing invalid or nonfinite metrics',()=>{
  for(const p of [null,{}, {...baseline,avgDwell:NaN},{...baseline,avgVelocity:-1}])
   assert.throws(()=>compareProfiles(baseline,p),TypeError);
 });
+test('threshold decision is consistent with the displayed score',()=>{
+  const sample={avgDwell: baseline.avgDwell*1.40001, avgFlight:baseline.avgFlight*1.40001, avgVelocity:baseline.avgVelocity*1.40001};
+  const result=compareProfiles(baseline,sample);
+  assert.equal(result.score,60);
+  assert.equal(result.isMatch,true);
+});

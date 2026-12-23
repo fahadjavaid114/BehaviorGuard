@@ -19,7 +19,7 @@ export const compareProfiles = (baseline, current) => {
 
     // Calculate percentage deviation
     // if base is 0, handle division by zero
-    let deviation = 0;
+    let deviation;
     if (baseVal === 0 && currVal === 0) {
       deviation = 0;
     } else if (baseVal === 0) {
@@ -38,10 +38,11 @@ export const compareProfiles = (baseline, current) => {
   totalScore = Math.max(0, Math.min(100, totalScore));
 
   // Determine match (Threshold: 60)
-  const isMatch = totalScore >= 60;
+  const score = Number(totalScore.toFixed(1));
+  const isMatch = score >= 60;
 
   return {
-    score: Number(totalScore.toFixed(1)),
+    score,
     isMatch,
     deviations
   };
