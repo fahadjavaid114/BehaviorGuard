@@ -3,6 +3,7 @@ import { compareProfiles } from './utils/biometricEngine';
 import { BASELINE, SCENARIOS } from './data/scenarios';
 import Metrics from './components/Metrics';
 import Result from './components/Result';
+import HistoryChart from './components/HistoryChart';
 
 export default function App() {
   const [selected,setSelected]=useState('similar');
@@ -27,6 +28,7 @@ export default function App() {
     <section className="glass-panel mt-6 p-6"><h2 className="font-semibold">Simulated session history</h2>
       <p className="text-textMuted text-sm">Up to twelve comparisons, held only in this page.</p>
       {history.length ? <ol className="mt-3 list-decimal pl-6">{history.map((item,i)=><li key={i}>{item.label}: {item.score}</li>)}</ol> : <p>No comparisons yet.</p>}
+      <HistoryChart history={history}/>
       <button className="mt-4 underline" onClick={()=>{setHistory([]);setResult(null);}}>Reset demonstration</button>
     </section>
   </main>
