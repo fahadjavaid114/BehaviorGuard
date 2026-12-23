@@ -1,6 +1,7 @@
 export const compareProfiles = (baseline, current) => {
-  // If baseline doesn't exist, we just enroll
-  if (!baseline) return { score: 100, isMatch: true, deviations: {} };
+  // Synthetic comparisons must include both complete, finite, nonnegative profiles.
+  const valid = (profile) => profile && ["avgDwell", "avgFlight", "avgVelocity"].every(key => Number.isFinite(profile[key]) && profile[key] >= 0);
+  if (!valid(baseline) || !valid(current)) throw new TypeError("Invalid synthetic profile");
 
   // Weights for different metrics
   const weights = {
@@ -40,10 +41,8 @@ export const compareProfiles = (baseline, current) => {
   const isMatch = totalScore >= 60;
 
   return {
-    score: totalScore.toFixed(1),
+    score: Number(totalScore.toFixed(1)),
     isMatch,
     deviations
   };
 };
-
-
