@@ -15,11 +15,11 @@ export default function App() {
     setResult(next);
     setHistory(previous=>[...previous,{label:scenario.label,score:next.score}].slice(-12));
   }
-  return <main className="min-h-screen p-8">
-    <h1 className="text-3xl font-bold">BehaviorGuard</h1>
-    <p>Local synthetic behavioral profile demo. No login or input tracking.</p>
+  return <main className="min-h-screen max-w-5xl mx-auto px-4 py-8 sm:px-8">
+    <header className="border-b border-white/10 pb-5"><p className="text-primary text-xs tracking-widest uppercase">Educational prototype</p><h1 className="text-3xl sm:text-4xl font-bold">BehaviorGuard</h1></header>
+    <p className="mt-5 text-textMuted">Explore a weighted behavioral comparison with invented values. No login, input tracking, storage, or data transmission.</p>
     <label htmlFor="scenario" className="block mt-6">Simulated scenario</label>
-    <select id="scenario" className="input-field" value={selected} onChange={e=>{setSelected(e.target.value);setResult(null);}}>
+    <select id="scenario" className="input-field max-w-md" value={selected} onChange={e=>{setSelected(e.target.value);setResult(null);}}>
       {SCENARIOS.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}
     </select>
     <div className="glass-panel mt-5 p-4"><Metrics baseline={BASELINE} profile={scenario.profile} deviations={result?.deviations}/></div>
