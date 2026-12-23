@@ -1,7 +1,19 @@
-import {useState} from 'react';
-import {compareProfiles} from './utils/biometricEngine';
-import {BASELINE, SCENARIOS} from './data/scenarios';
-export default function App(){
+import { useState } from 'react';
+import { compareProfiles } from './utils/biometricEngine';
+import { BASELINE, SCENARIOS } from './data/scenarios';
+
+export default function App() {
+  const [selected,setSelected]=useState('similar');
   const [result,setResult]=useState(null);
-  return <main className="min-h-screen p-8"><h1 className="text-3xl font-bold">BehaviorGuard</h1><p>Local synthetic behavioral profile demo. No login or input tracking.</p><button className="btn-primary mt-4" onClick={()=>setResult(compareProfiles(BASELINE,SCENARIOS[0].profile))}>Compare simulated profiles</button>{result&&<p className="mt-4">Illustrative score: {result.score}</p>}</main>
+  const scenario=SCENARIOS.find(item=>item.id===selected);
+  return <main className="min-h-screen p-8">
+    <h1 className="text-3xl font-bold">BehaviorGuard</h1>
+    <p>Local synthetic behavioral profile demo. No login or input tracking.</p>
+    <label htmlFor="scenario" className="block mt-6">Simulated scenario</label>
+    <select id="scenario" className="input-field" value={selected} onChange={e=>{setSelected(e.target.value);setResult(null);}}>
+      {SCENARIOS.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}
+    </select>
+    <button className="btn-primary mt-4" onClick={()=>setResult(compareProfiles(BASELINE,scenario.profile))}>Compare simulated profiles</button>
+    {result&&<p className="mt-4">Illustrative score: {result.score}</p>}
+  </main>
 }
