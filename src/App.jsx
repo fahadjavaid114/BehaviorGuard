@@ -7,7 +7,13 @@ import Result from './components/Result';
 export default function App() {
   const [selected,setSelected]=useState('similar');
   const [result,setResult]=useState(null);
+  const [history,setHistory]=useState([]);
   const scenario=SCENARIOS.find(item=>item.id===selected);
+  function compare(){
+    const next=compareProfiles(BASELINE,scenario.profile);
+    setResult(next);
+    setHistory(previous=>[...previous,{label:scenario.label,score:next.score}].slice(-12));
+  }
   return <main className="min-h-screen p-8">
     <h1 className="text-3xl font-bold">BehaviorGuard</h1>
     <p>Local synthetic behavioral profile demo. No login or input tracking.</p>
@@ -16,7 +22,12 @@ export default function App() {
       {SCENARIOS.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}
     </select>
     <div className="glass-panel mt-5 p-4"><Metrics baseline={BASELINE} profile={scenario.profile} deviations={result?.deviations}/></div>
-    <button className="btn-primary mt-4" onClick={()=>setResult(compareProfiles(BASELINE,scenario.profile))}>Compare simulated profiles</button>
+    <button className="btn-primary mt-4" onClick={compare}>Compare simulated profiles</button>
     <div className="mt-6"><Result result={result}/></div>
+    <section className="glass-panel mt-6 p-6"><h2 className="font-semibold">Simulated session history</h2>
+      <p className="text-textMuted text-sm">Up to twelve comparisons, held only in this page.</p>
+      {history.length ? <ol className="mt-3 list-decimal pl-6">{history.map((item,i)=><li key={i}>{item.label}: {item.score}</li>)}</ol> : <p>No comparisons yet.</p>}
+      <button className="mt-4 underline" onClick={()=>{setHistory([]);setResult(null);}}>Reset demonstration</button>
+    </section>
   </main>
 }
