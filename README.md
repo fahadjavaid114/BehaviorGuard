@@ -1,6 +1,6 @@
 # BehaviorGuard
 
-A React prototype originally developed for the Information Security course by **Fahad Javaid and Muhammad Sohaib**. The original experiment explored weighted similarities between behavioral profiles; this portfolio edition demonstrates the comparison with deliberately invented aggregate values in a local browser.
+A React prototype originally developed for the Information Security course by **Fahad Javaid and [Muhammad Sohaib](https://github.com/muhammadsohaib902)**. The original experiment explored weighted similarities between behavioral profiles; this portfolio edition demonstrates the comparison with deliberately invented aggregate values in a local browser.
 
 ## Demonstration
 
