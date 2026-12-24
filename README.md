@@ -1,8 +1,8 @@
 # BehaviorGuard
 
-A React prototype originally developed for the Information Security course by **Fahad Javaid and [Muhammad Sohaib](https://github.com/muhammadsohaib902)**. The original experiment explored weighted similarities between behavioral profiles; this portfolio edition demonstrates the comparison with deliberately invented aggregate values in a local browser.
+**Live demo:** [https://fahadjavaid114.github.io/BehaviorGuard/](https://fahadjavaid114.github.io/BehaviorGuard/)
 
-**Live demo:** [Open on GitHub Pages](https://fahadjavaid114.github.io/BehaviorGuard/)
+A React prototype originally developed for the Information Security course by **Fahad Javaid and [Muhammad Sohaib](https://github.com/muhammadsohaib902)**. The original experiment explored weighted similarities between behavioral profiles; this portfolio edition demonstrates the comparison with deliberately invented aggregate values in a local browser.
 
 ## Demonstration
 
@@ -17,7 +17,14 @@ This is a **synthetic-only educational simulator**, not an authentication system
 
 The score is a weighted sum of capped relative deviations, with 35% each for dwell and flight time and 30% for average pointer velocity. Threshold 60 is illustrative and not calibrated. The example does not claim any association between a low score and credential theft, impersonation, or real-world identity errors.
 
-## Run locally
+## Local run setup
+
+Clone the repository (or download its ZIP and open the extracted folder):
+
+```sh
+git clone https://github.com/fahadjavaid114/BehaviorGuard.git
+cd BehaviorGuard
+```
 
 Use Node.js 22.12+ (or 20.19+ for supported dependencies).
 
