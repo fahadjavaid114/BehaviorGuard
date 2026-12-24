@@ -2,6 +2,8 @@
 
 A React prototype originally developed for the Information Security course by **Fahad Javaid and [Muhammad Sohaib](https://github.com/muhammadsohaib902)**. The original experiment explored weighted similarities between behavioral profiles; this portfolio edition demonstrates the comparison with deliberately invented aggregate values in a local browser.
 
+**Live demo:** [Open on GitHub Pages](https://fahadjavaid114.github.io/BehaviorGuard/)
+
 ## Demonstration
 
 - Compare a fixed synthetic baseline against similar, moderate-variance, and high-deviation sample profiles.
@@ -37,3 +39,7 @@ Tests cover scoring bounds, threshold rounding, zero values, invalid inputs, fix
 ## Stack
 
 React, Vite, Tailwind CSS, Recharts, JavaScript and Node's built-in test runner.
+
+## GitHub Pages deployment
+
+The published static assets are on the separate `gh-pages` branch. To rebuild after source updates, use the locked dependencies and repository-specific base: `npm ci` then `npm run build -- --base=/BehaviorGuard/`. Publish only the generated `dist/` files and `.nojekyll` to that branch.
